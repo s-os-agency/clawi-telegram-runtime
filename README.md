@@ -13,13 +13,13 @@ Canonical source was consolidated from `apex-openclaw-telegram-onefile` (May 202
 | **Cursor Cloud** | Yes | SDK cloud agent on GitHub repos |
 | **Agent system queue** | Yes (ack + store) | n8n + Supabase queue; laptop/cloud pickup |
 
-Full wiring: see [S-OS](https://github.com/saifsoub/S-OS).
+Full wiring: see [S-OS](https://github.com/s-os-agency/S-OS).
 
 ## VPS deploy (quick)
 
 ```bash
 # On VPS (Ubuntu 22+)
-git clone https://github.com/saifsoub/clawi-telegram-runtime.git
+git clone https://github.com/s-os-agency/clawi-telegram-runtime.git
 cd clawi-telegram-runtime
 cp deploy/.env.vps.example .env
 # Edit .env — TELEGRAM_BOT_TOKEN (@clawi_bot), GROQ_API_KEY, OWNER_TELEGRAM_USER_ID
