@@ -95,7 +95,7 @@ const modules = [
     icon: WalletCards,
     tone: "from-blue-500/20 to-cyan-500/5",
     desc: "TON wallet-safe view. Read-only by default; payment movement requires approval.",
-    actions: ["View Status", "Approval Gate", "Audit"],
+    actions: ["View Status", "Owner Decision", "Audit"],
   },
   {
     name: "Files",
@@ -435,7 +435,7 @@ export default function SSecretaryWebApp() {
                   </div>
                   <div className="space-y-4">
                     <div className="rounded-[2rem] border border-white/10 bg-black/20 p-5">
-                      <h3 className="flex items-center gap-2 text-lg font-black"><ShieldCheck className="h-5 w-5 text-amber-200" /> Approval gates</h3>
+                      <h3 className="flex items-center gap-2 text-lg font-black"><ShieldCheck className="h-5 w-5 text-amber-200" /> Owner decisions</h3>
                       <div className="mt-4 space-y-3">
                         <Toggle checked={state.approvalMoney} onChange={(v) => set({ approvalMoney: v })} label="Money and payments" helper="Always asks before invoices, payment links, or commitments." />
                         <Toggle checked={state.approvalPublish} onChange={(v) => set({ approvalPublish: v })} label="Publishing" helper="Approval card required before posting." />
