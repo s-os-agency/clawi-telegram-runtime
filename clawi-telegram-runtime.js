@@ -9,7 +9,7 @@
   - n8n-friendly HTTP endpoints for automation
   - Groq LLM integration with streaming
   - Media/file capture and local storage
-  - Security gates: approval-required for money, publishing, external sending, deleting, wallet movement
+  - Action-specific authorization for money, publishing, external sending, deleting, wallet movement
 
   Safety note:
   - Never hardcode API keys. Use .env.
@@ -684,12 +684,12 @@ bot.on("message", async (msg) => {
   const chatId = chatIdOf(msg);
 
   try {
-    const gate = shouldProcessMessage(msg, text);
-    if (!gate.ok) {
+    const messageDecision = shouldProcessMessage(msg, text);
+    if (!messageDecision.ok) {
       if (chatTypeOf(msg) === "private") {
         await safeSend(chatId, `Private bot. Access not enabled.\n\nSend /whoami to see your Telegram ID, then add it to OWNER_TELEGRAM_USER_ID or ALLOWED_TELEGRAM_USER_IDS.`).catch(() => {});
       }
-      logEvent("message_ignored", { reason: gate.reason, chatId, userId: userIdOf(msg), text: text.slice(0, 80) });
+      logEvent("message_ignored", { reason: messageDecision.reason, chatId, userId: userIdOf(msg), text: text.slice(0, 80) });
       return;
     }
 
