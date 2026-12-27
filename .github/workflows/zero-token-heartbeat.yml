@@ -58,8 +58,8 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Cheap-first gate (no tokens)
-        id: gate
+      - name: Signal scan (no tokens)
+        id: signal_scan
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -100,7 +100,7 @@ jobs:
           echo "failed=$FAILED stale_prs=$STALE_PRS signal=${SIGNAL:-none}"
 
       - name: Keep scheduled workflows alive (API, no commit)
-        if: inputs.dry_run != true && steps.gate.outputs.days_since >= 45
+        if: inputs.dry_run != true && steps.signal_scan.outputs.days_since >= 45
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -124,11 +124,11 @@ jobs:
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:${{ github.ref_name }}"
 
       - name: Escalate (only on signal) - single issue, zero tokens
-        if: steps.gate.outputs.signal != '' && inputs.dry_run != true
+        if: steps.signal_scan.outputs.signal != '' && inputs.dry_run != true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          SIGNAL: ${{ steps.gate.outputs.signal }}
+          SIGNAL: ${{ steps.signal_scan.outputs.signal }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -uo pipefail
@@ -147,8 +147,8 @@ jobs:
       - name: Report
         if: always()
         env:
-          SIGNAL: ${{ steps.gate.outputs.signal }}
-          DAYS: ${{ steps.gate.outputs.days_since }}
+          SIGNAL: ${{ steps.signal_scan.outputs.signal }}
+          DAYS: ${{ steps.signal_scan.outputs.days_since }}
         run: |
           {
             echo "### Zero-Token Heartbeat"
