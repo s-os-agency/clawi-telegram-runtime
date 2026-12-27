@@ -8,7 +8,7 @@
   - OpenClaw-style sessions, memory, skills, live preview edits, media capture
   - specialist skills, content generation, approval cards, market signals
   - n8n-friendly HTTP endpoints for simple automation
-  - Wallet-safe TON placeholder: read-only / approval-gated, no private-key handling
+  - Wallet-safe TON placeholder: read-only; payment requires owner authorization, no private-key handling
 
   Safety note:
   - Never hardcode API keys in this file. Use .env.
@@ -1104,12 +1104,12 @@ bot.on("message", async (msg) => {
   const chatId = chatIdOf(msg);
 
   try {
-    const gate = shouldProcessMessage(msg, text);
-    if (!gate.ok) {
+    const messageDecision = shouldProcessMessage(msg, text);
+    if (!messageDecision.ok) {
       if (chatTypeOf(msg) === "private") {
         await safeSend(chatId, `Private bot. Access not enabled.\n\nSend /whoami to see your Telegram ID, then add it to OWNER_TELEGRAM_USER_ID or ALLOWED_TELEGRAM_USER_IDS.`).catch(() => {});
       }
-      logEvent("message_ignored", { reason: gate.reason, chatId, userId: userIdOf(msg), text: text.slice(0, 80) });
+      logEvent("message_ignored", { reason: messageDecision.reason, chatId, userId: userIdOf(msg), text: text.slice(0, 80) });
       return;
     }
 
