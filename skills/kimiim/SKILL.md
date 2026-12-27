@@ -79,7 +79,7 @@ If new Messages arrive and they materially change the task, read the new context
 
 Worker-to-Worker interaction is allowed, but it is tightly bounded:
 
-- **Coordinator-gated scope**: your default peer scope comes from the current Coordinator message, not from `list-members`
+- **Coordinator task scope**: your default peer scope comes from the current Coordinator message, not from `list-members`
 - **One mention, one question**: when you need another Worker's input, mention exactly **one** co-worker and ask **one concrete question**
 - **One reply**: the mentioned co-worker should reply once with the needed answer, evidence, or challenge
 - **Return control**: after that reply, stop the peer loop and hand the result back to the Coordinator or the current task owner
