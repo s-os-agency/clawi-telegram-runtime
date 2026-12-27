@@ -139,11 +139,11 @@ curl -X POST http://localhost:8080/n8n/telegram/send \
 - Market signal scanning
 - n8n/MCP-style webhook handoff
 - Media/document capture from Telegram
-- Wallet-safe TON placeholder with approval gate
+- Wallet-safe TON placeholder; funding decisions remain with the owner
 
 ## Important safety notes
 
 - Do not put private wallet keys in `.env`.
 - `/wallet` is intentionally safe/read-only unless you wire an external wallet workflow.
-- Publishing, money, wallet actions, external sending, and client commitments should stay approval-gated.
+- Routine authorized work proceeds independently. Obtain the owner's decision only where the specific consequential action requires it.
 - Keep `PRIVATE_MODE=true` if the bot has sensitive memory or business context.
