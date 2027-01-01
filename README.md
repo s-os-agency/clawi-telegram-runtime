@@ -1,3 +1,5 @@
+> **[Open repository showcase](showcase/motionsites-20270101-b02/index.html)** · MotionSites MIT source-derived front door; preview only, not production runtime.
+
 # @clawi_bot — Telegram system (24/7)
 
 Production Telegram bot for **Clawi** — Groq + memory + `/handoff` to the agent system.  
